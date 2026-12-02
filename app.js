@@ -7,7 +7,7 @@
 
   // ---------- Config ----------
   // Bump this AND version.json together whenever you publish a change.
-  const APP_VERSION = "7";
+  const APP_VERSION = "8";
   const OVERPASS_ENDPOINTS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
@@ -124,16 +124,20 @@
   const THEMES = [
     { id: "arcade", name: "Neon Arcade", emoji: "🕹️", color: "#0b0820", sw: ["#ff2e88", "#19e6ff", "#a6ff3b"],
       text: { tag: '<span class="blink">▶</span> PRESS START TO EAT', range: "Range", food: "Select Food Class",
-        loading: "LOADING LEVEL…", empty: "NO LOOT IN RANGE", fail: "CONNECTION LOST", place: "Warp to an address, city, or place…", go: "GO ▶", spin: "🕹️" } },
+        loading: "LOADING LEVEL…", empty: "NO LOOT IN RANGE", fail: "CONNECTION LOST", place: "Warp to an address, city, or place…", go: "GO ▶", spin: "🕹️",
+        locate: "LOCATING PLAYER…", locateSpin: "📡", warp: "WARPING TO ADDRESS…", warpSpin: "🔎", emptyIcon: "👾", failIcon: "💀" } },
     { id: "brick", name: "Brick Oven", emoji: "🔥", color: "#1a0d08", sw: ["#ff5a1f", "#ffb347", "#8a3a1e"],
       text: { tag: "Wood-fired at 900°F", range: "How far to the fire", food: "From the Oven",
-        loading: "Stoking the oven…", empty: "Oven's cold out here", fail: "The fire went out", place: "Bake near an address…", go: "Go ›", spin: "🍕" } },
+        loading: "Stoking the oven…", empty: "Oven's cold out here", fail: "The fire went out", place: "Bake near an address…", go: "Go ›", spin: "🍕",
+        locate: "Finding your seat by the fire…", locateSpin: "🔥", warp: "Sliding over to that address…", warpSpin: "🪵", emptyIcon: "🧱", failIcon: "💨" } },
     { id: "stars", name: "Under the Stars", emoji: "✨", color: "#070b1f", sw: ["#ffcf6e", "#9ec5ff", "#16224a"],
       text: { tag: "Al fresco, wherever you are", range: "How far to wander", food: "What sounds good",
-        loading: "Stargazing for food…", empty: "Just stars out here", fail: "Clouds rolled in", place: "Dine near an address…", go: "Go ›", spin: "🌙" } },
+        loading: "Stargazing for food…", empty: "Just stars out here", fail: "Clouds rolled in", place: "Dine near an address…", go: "Go ›", spin: "🌙",
+        locate: "Following the North Star…", locateSpin: "⭐", warp: "Charting a course…", warpSpin: "🧭", emptyIcon: "🌌", failIcon: "☁️" } },
     { id: "diner", name: "Retro Diner", emoji: "🍔", color: "#13171a", sw: ["#ff3b4f", "#6ee7c8", "#ffd23f"],
       text: { tag: "Open 24 hours · Bottomless coffee", range: "How far, hon?", food: "Blue Plate Specials",
-        loading: "Flipping patties…", empty: "No booths open nearby", fail: "Jukebox is broken", place: "Slide into an address…", go: "GO ›", spin: "🥤" } },
+        loading: "Flipping patties…", empty: "No booths open nearby", fail: "Jukebox is broken", place: "Slide into an address…", go: "GO ›", spin: "🥤",
+        locate: "Finding you a booth…", locateSpin: "🍳", warp: "Cruising over there…", warpSpin: "🚗", emptyIcon: "🍽️", failIcon: "📻" } },
   ];
   const themeById = (id) => THEMES.find((t) => t.id === id) || THEMES[0];
   const T = (k) => themeById(state.theme).text[k];
@@ -154,6 +158,7 @@
     document.querySelectorAll("#themeGrid .theme-tile").forEach((b) =>
       b.setAttribute("aria-checked", String(b.dataset.value === th.id)));
     if (!state.loading && state.places.length) render();
+    else refreshStatus(); // swap a spinner that's already on screen to the new theme
   }
 
   // Shrink the title until it fits beside the buttons, whatever font iOS picks
@@ -431,7 +436,7 @@
     els.relocate.classList.add("spinning");
     setWhere("Acquiring player position…", "");
     clearList();
-    showStatus('<span class="spin">📡</span>', "LOCATING PLAYER…",
+    showStatus(() => spinner("locateSpin"), () => T("locate"),
       "If iPhone asks, tap Allow so we can find nearby food.");
 
     navigator.geolocation.getCurrentPosition(
@@ -482,7 +487,7 @@
     els.goBtn.disabled = true;
     setWhere(`Looking up “${q}”…`, "");
     clearList();
-    showStatus('<span class="spin">🔎</span>', "WARPING TO ADDRESS…", "");
+    showStatus(() => spinner("warpSpin"), () => T("warp"), "");
     try {
       const params = new URLSearchParams({ q, limit: "1", lang: "en" });
       if (state.gps) { params.set("lat", state.gps.lat); params.set("lon", state.gps.lon); }
@@ -554,7 +559,7 @@
     state.loading = true;
     clearList();
     els.count.textContent = " ";
-    showStatus(`<span class="spin">${T("spin")}</span>`, T("loading"),
+    showStatus(() => spinner("spin"), () => T("loading"),
       `Scanning for food within ${formatMiles(radius)} mi.`);
 
     // Two free sources race each other:
@@ -593,7 +598,7 @@
     state.diag = diag;
     if (!okA && !okB) {
       state.loading = false;
-      showStatus("💀", T("fail"),
+      showStatus(() => T("failIcon"), () => T("fail"),
         "Both free restaurant servers failed to answer. Check your signal and hit Retry in a few seconds.",
         [{ action: "retry", label: "↻ Retry" }],
         `Overpass: ${diag.overpass} · Photon: ${diag.photon}`);
@@ -781,7 +786,7 @@
       const actions = [];
       if (DISTANCES.some((d) => d > state.radius)) actions.push({ action: "wider", label: "▲ Boost range" });
       if (cat.id !== "all") actions.push({ action: "everything", label: "★ All food" });
-      showStatus("👾", T("empty"),
+      showStatus(() => T("emptyIcon"), () => T("empty"),
         cat.id === "all"
           ? `No restaurants listed within ${formatMiles(state.radius)} mi. Try a bigger circle.`
           : `No ${cat.label.toLowerCase()} within ${formatMiles(state.radius)} mi. Try a bigger circle or another category.`,
@@ -855,17 +860,25 @@
     return `https://maps.apple.com/?q=${q}&ll=${ll}`;
   }
 
+  // Icons/titles may be functions so they re-read the CURRENT theme every time
+  var lastStatus = null; // var: may be read during startup before this line runs
+  function spinner(k) { return `<span class="spin">${T(k)}</span>`; }
   function showStatus(icon, title, text, actions = [], fine = "") {
+    lastStatus = [icon, title, text, actions, fine];
+    const val = (v) => (typeof v === "function" ? v() : v);
     els.status.hidden = false;
     els.status.innerHTML = `
-      <span class="big" aria-hidden="true">${icon}</span>
-      <h3>${esc(title)}</h3>
+      <span class="big" aria-hidden="true">${val(icon)}</span>
+      <h3>${esc(val(title))}</h3>
       ${text ? `<p>${esc(text)}</p>` : ""}
       ${actions.map((a) => `<button type="button" data-action="${a.action}">${esc(a.label)}</button>`).join(" ")}
       ${fine ? `<p class="fine">${esc(fine)}</p>` : ""}
     `;
   }
-  function hideStatus() { els.status.hidden = true; els.status.innerHTML = ""; }
+  function refreshStatus() {
+    if (!els.status.hidden && lastStatus) showStatus(...lastStatus);
+  }
+  function hideStatus() { els.status.hidden = true; els.status.innerHTML = ""; lastStatus = null; }
   function clearList() { els.results.replaceChildren(); }
 
   // ---------- Helpers ----------

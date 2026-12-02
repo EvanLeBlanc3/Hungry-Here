@@ -1,7 +1,7 @@
 // Hungry, Here service worker.
 // Network-first (with cache revalidation) so new versions on GitHub show up right away;
 // falls back to the cached copy only when offline. APIs are never cached.
-const CACHE = "hungry-here-v7";
+const CACHE = "hungry-here-v8";
 const SHELL = [
   "./", "./index.html", "./style.css", "./themes.css", "./app.js", "./manifest.json",
   "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png"
