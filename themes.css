@@ -7,52 +7,6 @@
 html[data-theme]:not([data-theme="arcade"]) .scanlines,
 html[data-theme]:not([data-theme="arcade"]) .grid-floor { display: none; }
 
-/* ---------- Cozy Bistro: candlelight, wine, warm wood ---------- */
-[data-theme="bistro"] {
-  --bg: #1c1210; --bg2: #2a1a15; --panel: #33201a; --panel2: #3d261e;
-  --ink: #f8ead8; --muted: #c4a58a; --line: #5a3a2c;
-  --pink: #c0394b; --pink-dk: #7a1f2b; --pink-lt: #d9586a;
-  --cyan: #e9b872; --cyan-dk: #8a6327; --cyan-lt: #f6d9a6;
-  --lime: #f3c969; --lime-dk: #8f6d1f; --lime-lt: #f9e0a0;
-  --yellow: #ffcf70; --yellow-dk: #8a6a22; --purple: #8e3b46;
-  --shadow-dk: #120a08; --on-cyan: #2a1a0c; --on-lime: #2a1d05; --on-yellow: #2a1d05;
-  --mono: "Avenir Next", -apple-system, sans-serif;
-  --display: "Snell Roundhand", "Savoye LET", "Georgia", serif;
-  --scene:
-    radial-gradient(40% 30% at 85% 8%, rgba(255, 190, 100, 0.22), transparent 70%),
-    radial-gradient(30% 25% at 10% 40%, rgba(255, 160, 80, 0.12), transparent 70%),
-    repeating-linear-gradient(90deg, rgba(0,0,0,0.18) 0 2px, transparent 2px 90px),
-    linear-gradient(#1c1210, #140c0a);
-}
-html[data-theme="bistro"] h1 { font-size: 27px; font-weight: 700; letter-spacing: 0; text-shadow: 0 0 18px rgba(255, 190, 100, 0.45); color: #ffe2b0; }
-
-/* ---------- Test Kitchen: stainless steel + white subway tile (light) ---------- */
-[data-theme="kitchen"] {
-  --bg: #eef1f3; --bg2: #ffffff; --panel: #ffffff; --panel2: #f6f8f9;
-  --ink: #1d2328; --muted: #66737d; --line: #cfd6dc;
-  --pink: #ff6b1a; --pink-dk: #b84500; --pink-lt: #ff8c4d;
-  --cyan: #1f8fff; --cyan-dk: #0b5cb0; --cyan-lt: #9fd0ff;
-  --lime: #1aa35a; --lime-dk: #0d6b39; --lime-lt: #5fd391;
-  --yellow: #ff6b1a; --yellow-dk: #b84500; --purple: #2b3640;
-  --shadow-dk: #b9c2ca; --on-cyan: #ffffff; --on-lime: #ffffff; --on-yellow: #ffffff;
-  --mono: "Avenir Next Condensed", "Helvetica Neue", -apple-system, sans-serif;
-  --display: "Avenir Next Condensed", "Helvetica Neue", -apple-system, sans-serif;
-  --scene:
-    linear-gradient(rgba(255,255,255,0.6), rgba(238,241,243,0.9)),
-    repeating-linear-gradient(0deg, #d7dde2 0 2px, transparent 2px 36px),
-    repeating-linear-gradient(90deg, #d7dde2 0 2px, transparent 2px 72px),
-    #f4f6f7;
-  color-scheme: light;
-}
-html[data-theme="kitchen"] .top {
-  background: linear-gradient(180deg, #e4e8eb, #c9d0d6 60%, #dfe4e8);
-  box-shadow: 0 2px 0 #aab4bd, 0 8px 20px rgba(0,0,0,0.12);
-}
-html[data-theme="kitchen"] h1 { color: #1d2328; text-shadow: 0 1px 0 #fff; font-weight: 800; letter-spacing: 2px; }
-html[data-theme="kitchen"] .where { background: rgba(255,255,255,0.7); }
-html[data-theme="kitchen"] .card { box-shadow: 0 4px 0 var(--shadow-dk), 0 10px 20px rgba(0,0,0,0.08); }
-html[data-theme="kitchen"] .rank { color: #fff; }
-
 /* ---------- Brick Oven: brick wall, embers, wood fire ---------- */
 [data-theme="brick"] {
   --bg: #1a0d08; --bg2: #24120b; --panel: #2c160d; --panel2: #3a1d10;
@@ -73,27 +27,6 @@ html[data-theme="kitchen"] .rank { color: #fff; }
 }
 html[data-theme="brick"] .scene { background-blend-mode: normal; }
 html[data-theme="brick"] h1 { color: #ffe0b8; text-shadow: 0 0 16px rgba(255, 110, 30, 0.75), 0 2px 0 #5a1d08; }
-
-/* ---------- Night Out: black tie, gold, art deco ---------- */
-[data-theme="nightout"] {
-  --bg: #0a0a0b; --bg2: #121214; --panel: #151517; --panel2: #1c1c1f;
-  --ink: #f5efe1; --muted: #a39a85; --line: #3a3426;
-  --pink: #d4af37; --pink-dk: #7a6320; --pink-lt: #e9cc6a;
-  --cyan: #d4af37; --cyan-dk: #7a6320; --cyan-lt: #f1dc95;
-  --lime: #e9cc6a; --lime-dk: #7a6320; --lime-lt: #f6e3a3;
-  --yellow: #f1dc95; --yellow-dk: #7a6320; --purple: #2e2a20;
-  --shadow-dk: #000; --on-cyan: #121007; --on-lime: #121007; --on-yellow: #121007;
-  --mono: "Didot", "Bodoni 72", Georgia, serif;
-  --display: "Didot", "Bodoni 72", Georgia, serif;
-  --scene:
-    repeating-linear-gradient(45deg, rgba(212,175,55,0.05) 0 1px, transparent 1px 22px),
-    repeating-linear-gradient(-45deg, rgba(212,175,55,0.05) 0 1px, transparent 1px 22px),
-    radial-gradient(80% 50% at 50% 0%, rgba(212,175,55,0.14), transparent 70%),
-    #0a0a0b;
-}
-html[data-theme="nightout"] h1 { font-weight: 400; letter-spacing: 2px; color: #f1dc95; text-shadow: 0 0 12px rgba(212,175,55,0.35); }
-html[data-theme="nightout"] .chip, html[data-theme="nightout"] .card, html[data-theme="nightout"] .addr, html[data-theme="nightout"] .search input { border-radius: 2px; }
-html[data-theme="nightout"] .sort-btn[aria-checked="true"] { background: var(--pink); color: #121007; }
 
 /* ---------- Under the Stars: night sky, string lights ---------- */
 [data-theme="stars"] {

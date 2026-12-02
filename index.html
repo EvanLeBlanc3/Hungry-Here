@@ -11,11 +11,11 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Hungry, Here" />
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=4" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="themes.css" />
+  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="themes.css?v=4" />
   <script>try{var t=JSON.parse(localStorage.getItem("hungryHere.settings.v1")||"{}").theme;document.documentElement.dataset.theme=t||"arcade";}catch(e){document.documentElement.dataset.theme="arcade";}</script>
 </head>
 <body>
@@ -72,6 +72,7 @@
       </div>
     </div>
 
+    <div id="scroller" class="scroller">
     <ul id="results" class="results" aria-live="polite"></ul>
 
     <div id="statusBox" class="status" hidden></div>
@@ -80,7 +81,10 @@
       Restaurant data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>
       · Search by <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>
     </footer>
+    </div>
   </main>
+
+  <div id="updateToast" class="update-toast" role="status" hidden>✨ Updated to the newest version</div>
 
   <div id="themeSheet" class="theme-sheet" role="dialog" aria-modal="true" aria-labelledby="themeTitle" hidden>
     <div class="sheet-card">
@@ -100,6 +104,6 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

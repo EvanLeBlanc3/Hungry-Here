@@ -12,7 +12,7 @@ A dark, arcade-themed, portrait-only iPhone web app that finds restaurants near 
 - Remembers your distance, category and sort choices
 
 ## Themes (🎨 button)
-Neon Arcade · Cozy Bistro · Test Kitchen · Brick Oven · Night Out · Under the Stars · Retro Diner. Your choice is saved.
+Neon Arcade · Brick Oven · Under the Stars · Retro Diner. Your choice is saved.
 
 ## Ratings
 No free, key-free service provides restaurant ratings. Each card has a ⭐ Ratings link that opens a live Google search for that restaurant's reviews.
@@ -30,3 +30,11 @@ No free, key-free service provides restaurant ratings. Each card has a ⭐ Ratin
 4. On your iPhone, open `https://<your-username>.github.io/hungry-here/` in Safari.
 5. Tap **Share → Add to Home Screen**.
 6. Open the app and tap **Allow** when it asks for your location.
+
+## Publishing an update (auto-update)
+Each time the app opens or comes back on screen, it checks `version.json` on GitHub.
+When you publish changes:
+1. Change `APP_VERSION` near the top of `app.js`, for example from "4" to "5".
+2. Put the same number in `version.json`.
+3. In `index.html`, change the `?v=4` on the file links to the new number.
+Phones that open the app will clear the old cached files, reload, and show "Updated to version 5".

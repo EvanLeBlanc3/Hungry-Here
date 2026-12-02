@@ -1,20 +1,19 @@
-// Hungry, Here service worker: caches the app shell so it opens instantly/offline.
-// Restaurant + address lookups always go to the network (they need live data).
-const CACHE = "hungry-here-v3";
+// Hungry, Here service worker.
+// Network-first (with cache revalidation) so new versions on GitHub show up right away;
+// falls back to the cached copy only when offline. APIs are never cached.
+const CACHE = "hungry-here-v4";
 const SHELL = [
-  "./",
-  "./index.html",
-  "./style.css",
-  "./themes.css",
-  "./app.js",
-  "./manifest.json",
-  "./icons/apple-touch-icon.png",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./", "./index.html", "./style.css", "./themes.css", "./app.js", "./manifest.json",
+  "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png"
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" }))))
+      .catch(() => {})
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", (e) => {
@@ -28,14 +27,18 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== self.location.origin) return; // APIs: network only
-  // Network-first for the shell so GitHub updates show up; fall back to cache offline.
+  if (url.pathname.endsWith("/version.json")) return; // always straight to the network
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request.url, { cache: "no-cache", credentials: "same-origin" })
       .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy));
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy));
+        }
         return res;
       })
-      .catch(() => caches.match(e.request).then((r) => r || caches.match("./index.html")))
+      .catch(() =>
+        caches.match(e.request, { ignoreSearch: true })
+          .then((r) => r || caches.match("./index.html")))
   );
 });

@@ -6,6 +6,8 @@
   "use strict";
 
   // ---------- Config ----------
+  // Bump this AND version.json together whenever you publish a change.
+  const APP_VERSION = "4";
   const OVERPASS_ENDPOINTS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
@@ -122,18 +124,9 @@
     { id: "arcade", name: "Neon Arcade", emoji: "🕹️", color: "#0b0820", sw: ["#ff2e88", "#19e6ff", "#a6ff3b"],
       text: { tag: '<span class="blink">▶</span> PRESS START TO EAT', range: "Range", food: "Select Food Class",
         loading: "LOADING LEVEL…", empty: "NO LOOT IN RANGE", fail: "CONNECTION LOST", place: "Warp to an address, city, or place…", go: "GO ▶", spin: "🕹️" } },
-    { id: "bistro", name: "Cozy Bistro", emoji: "🕯️", color: "#1c1210", sw: ["#c0394b", "#e9b872", "#f8ead8"],
-      text: { tag: "A table for one, by candlelight", range: "How far to stroll", food: "Tonight's Menu",
-        loading: "Setting your table…", empty: "No tables nearby", fail: "The kitchen is closed", place: "Dine near an address…", go: "Directions ›", spin: "🍷" } },
-    { id: "kitchen", name: "Test Kitchen", emoji: "🔪", color: "#eef1f3", sw: ["#ff6b1a", "#1f8fff", "#1d2328"],
-      text: { tag: "ORDER UP — STATION READY", range: "Delivery radius", food: "Station",
-        loading: "Firing tickets…", empty: "86'd — nothing in range", fail: "Kitchen's down", place: "Ticket for address…", go: "MAPS ›", spin: "🍳" } },
     { id: "brick", name: "Brick Oven", emoji: "🔥", color: "#1a0d08", sw: ["#ff5a1f", "#ffb347", "#8a3a1e"],
       text: { tag: "Wood-fired at 900°F", range: "How far to the fire", food: "From the Oven",
         loading: "Stoking the oven…", empty: "Oven's cold out here", fail: "The fire went out", place: "Bake near an address…", go: "Go ›", spin: "🍕" } },
-    { id: "nightout", name: "Night Out", emoji: "🥂", color: "#0a0a0b", sw: ["#d4af37", "#f5efe1", "#2e2a20"],
-      text: { tag: "Reservations not required", range: "Distance", food: "Cuisine",
-        loading: "Consulting the maître d'…", empty: "Fully booked nearby", fail: "Service interrupted", place: "Dine near an address…", go: "Directions ›", spin: "🥂" } },
     { id: "stars", name: "Under the Stars", emoji: "✨", color: "#070b1f", sw: ["#ffcf6e", "#9ec5ff", "#16224a"],
       text: { tag: "Al fresco, wherever you are", range: "How far to wander", food: "What sounds good",
         loading: "Stargazing for food…", empty: "Just stars out here", fail: "Clouds rolled in", place: "Dine near an address…", go: "Go ›", spin: "🌙" } },
@@ -155,7 +148,7 @@
     document.getElementById("foodTitle").textContent = th.text.food;
     els.input.placeholder = th.text.place;
     const h1 = document.querySelector("h1");
-    h1.textContent = th.id === "arcade" || th.id === "kitchen" ? "HUNGRY, HERE" : "Hungry, Here";
+    h1.textContent = th.id === "arcade" ? "HUNGRY, HERE" : "Hungry, Here";
     fitTitle();
     document.querySelectorAll("#themeGrid .theme-tile").forEach((b) =>
       b.setAttribute("aria-checked", String(b.dataset.value === th.id)));
@@ -210,10 +203,78 @@
   wireEvents();
   locateMe(); // capture location immediately on open
 
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("sw.js").catch(() => {});
+  setupUpdates();
+
+  // ---------- Auto-update ----------
+  // Every time the app opens (or comes back from the background) it asks GitHub
+  // for version.json — bypassing every cache. If the number changed, it wipes the
+  // old cached files and reloads straight into the new version.
+  function setupUpdates() {
+    const LAST = "hungryHere.lastVersion";
+    // Just updated? Say so.
+    try {
+      const prev = localStorage.getItem(LAST);
+      if (prev && prev !== APP_VERSION) showToast(`✨ Updated to version ${APP_VERSION}`);
+      localStorage.setItem(LAST, APP_VERSION);
+    } catch (_) {}
+
+    let reg = null;
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+        .then((r) => { reg = r; })
+        .catch(() => {});
+    }
+
+    let checking = false;
+    let lastCheck = 0;
+    async function check() {
+      if (checking || Date.now() - lastCheck < 15000) return;
+      checking = true; lastCheck = Date.now();
+      try {
+        if (reg) reg.update().catch(() => {});
+        const res = await fetch(`version.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const { version } = await res.json();
+        if (version && String(version) !== APP_VERSION) await installUpdate(String(version));
+      } catch (_) { /* offline — try next time */ }
+      finally { checking = false; }
+    }
+
+    async function installUpdate(version) {
+      // Loop guard: only auto-reload once per new version
+      const key = "hungryHere.reloadedFor";
+      if (sessionStorage.getItem(key) === version) return;
+      sessionStorage.setItem(key, version);
+      showToast("⬇️ New version found — updating…");
+      try {
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.unregister()));
+        }
+      } catch (_) {}
+      const url = new URL(location.href);
+      url.searchParams.set("v", version);
+      setTimeout(() => location.replace(url.toString()), 400);
+    }
+
+    check();
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") check();
     });
+    window.addEventListener("pageshow", (e) => { if (e.persisted) check(); });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("updateToast");
+    if (!t) return;
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => { t.hidden = true; }, 3200);
   }
 
   // ---------- UI builders ----------
