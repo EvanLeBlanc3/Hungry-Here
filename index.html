@@ -6,7 +6,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Hungry, Here</title>
   <meta name="description" content="Find restaurants near you or near any address." />
-  <meta name="theme-color" content="#0b0820" />
+  <meta name="theme-color" content="#0b0820" id="themeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,8 +15,11 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="themes.css" />
+  <script>try{var t=JSON.parse(localStorage.getItem("hungryHere.settings.v1")||"{}").theme;document.documentElement.dataset.theme=t||"arcade";}catch(e){document.documentElement.dataset.theme="arcade";}</script>
 </head>
 <body>
+  <div class="scene" aria-hidden="true"></div>
   <div class="scanlines" aria-hidden="true"></div>
   <div class="grid-floor" aria-hidden="true"></div>
 
@@ -25,11 +28,16 @@
       <img class="brand-logo" src="icons/icon-192.png" alt="" aria-hidden="true" />
       <div>
         <h1 data-text="HUNGRY, HERE">HUNGRY, HERE</h1>
-        <p class="tagline"><span class="blink">▶</span> PRESS START TO EAT</p>
+        <p class="tagline" id="tagline"><span class="blink">▶</span> PRESS START TO EAT</p>
       </div>
-      <button id="relocateBtn" class="icon-btn" aria-label="Use my current location">
-        <span aria-hidden="true">📍</span>
-      </button>
+      <div class="brand-actions">
+        <button id="themeBtn" class="icon-btn" aria-label="Change theme" aria-haspopup="dialog">
+          <span aria-hidden="true">🎨</span>
+        </button>
+        <button id="relocateBtn" class="icon-btn" aria-label="Use my current location">
+          <span aria-hidden="true">📍</span>
+        </button>
+      </div>
     </div>
 
     <div id="whereChip" class="where" role="status" aria-live="polite">
@@ -47,12 +55,12 @@
 
   <main>
     <section class="menu-section" aria-labelledby="distLabel">
-      <h2 id="distLabel" class="section-title"><span>Range</span></h2>
+      <h2 id="distLabel" class="section-title"><span id="rangeTitle">Range</span></h2>
       <div id="distanceChips" class="chips" role="radiogroup" aria-labelledby="distLabel"></div>
     </section>
 
     <section class="menu-section" aria-labelledby="catLabel">
-      <h2 id="catLabel" class="section-title"><span>Select Food Class</span></h2>
+      <h2 id="catLabel" class="section-title"><span id="foodTitle">Select Food Class</span></h2>
       <div id="categoryChips" class="chips" role="radiogroup" aria-labelledby="catLabel"></div>
     </section>
 
@@ -73,6 +81,17 @@
       · Search by <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>
     </footer>
   </main>
+
+  <div id="themeSheet" class="theme-sheet" role="dialog" aria-modal="true" aria-labelledby="themeTitle" hidden>
+    <div class="sheet-card">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 id="themeTitle">Pick a vibe</h2>
+        <button type="button" class="sheet-close" id="themeClose" aria-label="Close">✕</button>
+      </div>
+      <div id="themeGrid" class="theme-grid" role="radiogroup" aria-labelledby="themeTitle"></div>
+    </div>
+  </div>
 
   <div class="rotate-guard" aria-hidden="true">
     <div>

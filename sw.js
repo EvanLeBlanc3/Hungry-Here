@@ -1,10 +1,11 @@
 // Hungry, Here service worker: caches the app shell so it opens instantly/offline.
 // Restaurant + address lookups always go to the network (they need live data).
-const CACHE = "hungry-here-v2";
+const CACHE = "hungry-here-v3";
 const SHELL = [
   "./",
   "./index.html",
   "./style.css",
+  "./themes.css",
   "./app.js",
   "./manifest.json",
   "./icons/apple-touch-icon.png",

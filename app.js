@@ -91,6 +91,7 @@
     fetchedRadius: 0,    // radius (mi) the places were fetched at
     loading: false,
     source: null,
+    theme: saved.theme || "arcade",
     diag: null,
   };
   let fetchController = null;
@@ -115,9 +116,96 @@
     sortBtns: document.querySelectorAll(".sort-btn"),
   };
 
+
+  // ---------- Themes ----------
+  const THEMES = [
+    { id: "arcade", name: "Neon Arcade", emoji: "🕹️", color: "#0b0820", sw: ["#ff2e88", "#19e6ff", "#a6ff3b"],
+      text: { tag: '<span class="blink">▶</span> PRESS START TO EAT', range: "Range", food: "Select Food Class",
+        loading: "LOADING LEVEL…", empty: "NO LOOT IN RANGE", fail: "CONNECTION LOST", place: "Warp to an address, city, or place…", go: "GO ▶", spin: "🕹️" } },
+    { id: "bistro", name: "Cozy Bistro", emoji: "🕯️", color: "#1c1210", sw: ["#c0394b", "#e9b872", "#f8ead8"],
+      text: { tag: "A table for one, by candlelight", range: "How far to stroll", food: "Tonight's Menu",
+        loading: "Setting your table…", empty: "No tables nearby", fail: "The kitchen is closed", place: "Dine near an address…", go: "Directions ›", spin: "🍷" } },
+    { id: "kitchen", name: "Test Kitchen", emoji: "🔪", color: "#eef1f3", sw: ["#ff6b1a", "#1f8fff", "#1d2328"],
+      text: { tag: "ORDER UP — STATION READY", range: "Delivery radius", food: "Station",
+        loading: "Firing tickets…", empty: "86'd — nothing in range", fail: "Kitchen's down", place: "Ticket for address…", go: "MAPS ›", spin: "🍳" } },
+    { id: "brick", name: "Brick Oven", emoji: "🔥", color: "#1a0d08", sw: ["#ff5a1f", "#ffb347", "#8a3a1e"],
+      text: { tag: "Wood-fired at 900°F", range: "How far to the fire", food: "From the Oven",
+        loading: "Stoking the oven…", empty: "Oven's cold out here", fail: "The fire went out", place: "Bake near an address…", go: "Go ›", spin: "🍕" } },
+    { id: "nightout", name: "Night Out", emoji: "🥂", color: "#0a0a0b", sw: ["#d4af37", "#f5efe1", "#2e2a20"],
+      text: { tag: "Reservations not required", range: "Distance", food: "Cuisine",
+        loading: "Consulting the maître d'…", empty: "Fully booked nearby", fail: "Service interrupted", place: "Dine near an address…", go: "Directions ›", spin: "🥂" } },
+    { id: "stars", name: "Under the Stars", emoji: "✨", color: "#070b1f", sw: ["#ffcf6e", "#9ec5ff", "#16224a"],
+      text: { tag: "Al fresco, wherever you are", range: "How far to wander", food: "What sounds good",
+        loading: "Stargazing for food…", empty: "Just stars out here", fail: "Clouds rolled in", place: "Dine near an address…", go: "Go ›", spin: "🌙" } },
+    { id: "diner", name: "Retro Diner", emoji: "🍔", color: "#13171a", sw: ["#ff3b4f", "#6ee7c8", "#ffd23f"],
+      text: { tag: "Open 24 hours · Bottomless coffee", range: "How far, hon?", food: "Blue Plate Specials",
+        loading: "Flipping patties…", empty: "No booths open nearby", fail: "Jukebox is broken", place: "Slide into an address…", go: "GO ›", spin: "🥤" } },
+  ];
+  const themeById = (id) => THEMES.find((t) => t.id === id) || THEMES[0];
+  const T = (k) => themeById(state.theme).text[k];
+
+  function applyTheme(id) {
+    const th = themeById(id);
+    state.theme = th.id;
+    document.documentElement.dataset.theme = th.id;
+    const meta = document.getElementById("themeColor");
+    if (meta) meta.setAttribute("content", th.color);
+    document.getElementById("tagline").innerHTML = th.text.tag;
+    document.getElementById("rangeTitle").textContent = th.text.range;
+    document.getElementById("foodTitle").textContent = th.text.food;
+    els.input.placeholder = th.text.place;
+    const h1 = document.querySelector("h1");
+    h1.textContent = th.id === "arcade" || th.id === "kitchen" ? "HUNGRY, HERE" : "Hungry, Here";
+    fitTitle();
+    document.querySelectorAll("#themeGrid .theme-tile").forEach((b) =>
+      b.setAttribute("aria-checked", String(b.dataset.value === th.id)));
+    if (!state.loading && state.places.length) render();
+  }
+
+  // Shrink the title until it fits beside the buttons, whatever font iOS picks
+  function fitTitle() {
+    const h1 = document.querySelector("h1");
+    h1.style.fontSize = "";
+    let size = parseFloat(getComputedStyle(h1).fontSize);
+    while (h1.scrollWidth > h1.clientWidth + 1 && size > 14) {
+      size -= 1;
+      h1.style.fontSize = size + "px";
+    }
+  }
+  window.addEventListener("resize", fitTitle);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
+
+  function buildThemeGrid() {
+    const grid = document.getElementById("themeGrid");
+    grid.innerHTML = THEMES.map((t) => `
+      <button type="button" class="theme-tile" role="radio" data-theme="${t.id}" data-value="${t.id}">
+        <span class="tile-scene" aria-hidden="true"></span>
+        <span class="tile-body">
+          <span class="tile-name">${t.name}</span>
+          <span class="tile-sw" aria-hidden="true">${t.sw.map((c) => `<i style="background:${c}"></i>`).join("")}</span>
+        </span>
+        <span class="tile-emo" aria-hidden="true">${t.emoji}</span>
+      </button>`).join("");
+    const sheet = document.getElementById("themeSheet");
+    const open = () => { sheet.hidden = false; };
+    const close = () => { sheet.hidden = true; };
+    document.getElementById("themeBtn").addEventListener("click", open);
+    document.getElementById("themeClose").addEventListener("click", close);
+    sheet.addEventListener("click", (e) => { if (e.target === sheet) close(); });
+    grid.addEventListener("click", (e) => {
+      const tile = e.target.closest(".theme-tile");
+      if (!tile) return;
+      applyTheme(tile.dataset.value);
+      saveSettings();
+      setTimeout(close, 180);
+    });
+  }
+
   // ---------- Init ----------
   buildDistanceChips();
   buildCategoryChips();
+  buildThemeGrid();
+  applyTheme(state.theme);
   syncSortButtons();
   wireEvents();
   locateMe(); // capture location immediately on open
@@ -377,7 +465,7 @@
     state.loading = true;
     clearList();
     els.count.textContent = " ";
-    showStatus('<span class="spin">🕹️</span>', "LOADING LEVEL…",
+    showStatus(`<span class="spin">${T("spin")}</span>`, T("loading"),
       `Scanning for food within ${formatMiles(radius)} mi.`);
 
     // Two free sources race each other:
@@ -416,7 +504,7 @@
     state.diag = diag;
     if (!okA && !okB) {
       state.loading = false;
-      showStatus("💀", "CONNECTION LOST",
+      showStatus("💀", T("fail"),
         "Both free restaurant servers failed to answer. Check your signal and hit Retry in a few seconds.",
         [{ action: "retry", label: "↻ Retry" }],
         `Overpass: ${diag.overpass} · Photon: ${diag.photon}`);
@@ -604,7 +692,7 @@
       const actions = [];
       if (DISTANCES.some((d) => d > state.radius)) actions.push({ action: "wider", label: "▲ Boost range" });
       if (cat.id !== "all") actions.push({ action: "everything", label: "★ All food" });
-      showStatus("👾", "NO LOOT IN RANGE",
+      showStatus("👾", T("empty"),
         cat.id === "all"
           ? `No restaurants listed within ${formatMiles(state.radius)} mi. Try a bigger circle.`
           : `No ${cat.label.toLowerCase()} within ${formatMiles(state.radius)} mi. Try a bigger circle or another category.`,
@@ -642,7 +730,7 @@
       <a class="addr${p.address ? "" : " no-addr"}" href="${mapsUrl}" aria-label="Open ${esc(p.name)} in Maps">
         <span aria-hidden="true">📍</span>
         <span class="addr-text">${esc(addrText)}</span>
-        <span class="addr-go">GO ▶</span>
+        <span class="addr-go">${esc(T("go"))}</span>
       </a>
       ${extrasHtml(p)}
     `;
@@ -660,8 +748,11 @@
       if (!/^https?:\/\//i.test(url)) url = "https://" + url;
       bits.push(`<a href="${esc(url)}" target="_blank" rel="noopener">🌐 Website</a>`);
     }
+    // Ratings: no free, key-less API offers them, so link out to live reviews
+    const revQ = encodeURIComponent(`${p.name} ${p.address || ""} reviews`.replace(/\s+/g, " ").trim());
+    bits.push(`<a class="rev" href="https://www.google.com/search?q=${revQ}" target="_blank" rel="noopener">⭐ Ratings</a>`);
     if (p.hours) bits.push(`<span class="hours">🕒 ${esc(p.hours.replace(/;\s*/g, " · "))}</span>`);
-    return bits.length ? `<div class="extras">${bits.join("")}</div>` : "";
+    return `<div class="extras">${bits.join("")}</div>`;
   }
 
   // Opens the phone's default maps app: Apple Maps on iPhone, geo: on Android.
@@ -706,7 +797,7 @@
   function saveSettings() {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
-        radius: state.radius, category: state.category, sort: state.sort,
+        radius: state.radius, category: state.category, sort: state.sort, theme: state.theme,
       }));
     } catch (_) {}
   }

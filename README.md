@@ -11,6 +11,12 @@ A dark, arcade-themed, portrait-only iPhone web app that finds restaurants near 
 - Shows call, website and opening hours when the restaurant has them listed
 - Remembers your distance, category and sort choices
 
+## Themes (🎨 button)
+Neon Arcade · Cozy Bistro · Test Kitchen · Brick Oven · Night Out · Under the Stars · Retro Diner. Your choice is saved.
+
+## Ratings
+No free, key-free service provides restaurant ratings. Each card has a ⭐ Ratings link that opens a live Google search for that restaurant's reviews.
+
 ## Data (free, no key, no login)
 - **Overpass API (OpenStreetMap)** gives full details: cuisine, hours, phone and website. Badge: `OSM·FULL`.
 - **Photon (komoot)** is a fast backup if Overpass is busy or blocked. It returns fewer details and up to about 50 places per food type. Badge: `QUICK SCAN`.

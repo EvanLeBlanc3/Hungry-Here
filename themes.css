@@ -1,0 +1,212 @@
+/* ======================================================================
+   Hungry, Here — extra themes. Each theme is a set of variables, plus a
+   few touches. [data-theme] works on <html> and on the preview tiles.
+   ====================================================================== */
+
+[data-theme]:not([data-theme="arcade"]) .scanlines,
+html[data-theme]:not([data-theme="arcade"]) .scanlines,
+html[data-theme]:not([data-theme="arcade"]) .grid-floor { display: none; }
+
+/* ---------- Cozy Bistro: candlelight, wine, warm wood ---------- */
+[data-theme="bistro"] {
+  --bg: #1c1210; --bg2: #2a1a15; --panel: #33201a; --panel2: #3d261e;
+  --ink: #f8ead8; --muted: #c4a58a; --line: #5a3a2c;
+  --pink: #c0394b; --pink-dk: #7a1f2b; --pink-lt: #d9586a;
+  --cyan: #e9b872; --cyan-dk: #8a6327; --cyan-lt: #f6d9a6;
+  --lime: #f3c969; --lime-dk: #8f6d1f; --lime-lt: #f9e0a0;
+  --yellow: #ffcf70; --yellow-dk: #8a6a22; --purple: #8e3b46;
+  --shadow-dk: #120a08; --on-cyan: #2a1a0c; --on-lime: #2a1d05; --on-yellow: #2a1d05;
+  --mono: "Avenir Next", -apple-system, sans-serif;
+  --display: "Snell Roundhand", "Savoye LET", "Georgia", serif;
+  --scene:
+    radial-gradient(40% 30% at 85% 8%, rgba(255, 190, 100, 0.22), transparent 70%),
+    radial-gradient(30% 25% at 10% 40%, rgba(255, 160, 80, 0.12), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.18) 0 2px, transparent 2px 90px),
+    linear-gradient(#1c1210, #140c0a);
+}
+html[data-theme="bistro"] h1 { font-size: 27px; font-weight: 700; letter-spacing: 0; text-shadow: 0 0 18px rgba(255, 190, 100, 0.45); color: #ffe2b0; }
+
+/* ---------- Test Kitchen: stainless steel + white subway tile (light) ---------- */
+[data-theme="kitchen"] {
+  --bg: #eef1f3; --bg2: #ffffff; --panel: #ffffff; --panel2: #f6f8f9;
+  --ink: #1d2328; --muted: #66737d; --line: #cfd6dc;
+  --pink: #ff6b1a; --pink-dk: #b84500; --pink-lt: #ff8c4d;
+  --cyan: #1f8fff; --cyan-dk: #0b5cb0; --cyan-lt: #9fd0ff;
+  --lime: #1aa35a; --lime-dk: #0d6b39; --lime-lt: #5fd391;
+  --yellow: #ff6b1a; --yellow-dk: #b84500; --purple: #2b3640;
+  --shadow-dk: #b9c2ca; --on-cyan: #ffffff; --on-lime: #ffffff; --on-yellow: #ffffff;
+  --mono: "Avenir Next Condensed", "Helvetica Neue", -apple-system, sans-serif;
+  --display: "Avenir Next Condensed", "Helvetica Neue", -apple-system, sans-serif;
+  --scene:
+    linear-gradient(rgba(255,255,255,0.6), rgba(238,241,243,0.9)),
+    repeating-linear-gradient(0deg, #d7dde2 0 2px, transparent 2px 36px),
+    repeating-linear-gradient(90deg, #d7dde2 0 2px, transparent 2px 72px),
+    #f4f6f7;
+  color-scheme: light;
+}
+html[data-theme="kitchen"] .top {
+  background: linear-gradient(180deg, #e4e8eb, #c9d0d6 60%, #dfe4e8);
+  box-shadow: 0 2px 0 #aab4bd, 0 8px 20px rgba(0,0,0,0.12);
+}
+html[data-theme="kitchen"] h1 { color: #1d2328; text-shadow: 0 1px 0 #fff; font-weight: 800; letter-spacing: 2px; }
+html[data-theme="kitchen"] .where { background: rgba(255,255,255,0.7); }
+html[data-theme="kitchen"] .card { box-shadow: 0 4px 0 var(--shadow-dk), 0 10px 20px rgba(0,0,0,0.08); }
+html[data-theme="kitchen"] .rank { color: #fff; }
+
+/* ---------- Brick Oven: brick wall, embers, wood fire ---------- */
+[data-theme="brick"] {
+  --bg: #1a0d08; --bg2: #24120b; --panel: #2c160d; --panel2: #3a1d10;
+  --ink: #fff1e2; --muted: #d19a7a; --line: #6a2f18;
+  --pink: #ff5a1f; --pink-dk: #8f2a06; --pink-lt: #ff7f47;
+  --cyan: #ffb347; --cyan-dk: #8f5a12; --cyan-lt: #ffd9a0;
+  --lime: #ffd166; --lime-dk: #8a6614; --lime-lt: #ffe39c;
+  --yellow: #ffd166; --yellow-dk: #8a6614; --purple: #b3401a;
+  --shadow-dk: #0d0603; --on-cyan: #2a1404; --on-lime: #2a1d04; --on-yellow: #2a1d04;
+  --mono: "Rockwell", "Avenir Next", -apple-system, sans-serif;
+  --display: "Rockwell", "American Typewriter", Georgia, serif;
+  --scene:
+    radial-gradient(70% 35% at 50% 105%, rgba(255, 110, 30, 0.45), transparent 70%),
+    linear-gradient(rgba(20, 8, 4, 0.72), rgba(20, 8, 4, 0.82)),
+    repeating-linear-gradient(0deg, #3b1a0e 0 4px, transparent 4px 40px),
+    repeating-linear-gradient(90deg, #3b1a0e 0 4px, transparent 4px 84px),
+    linear-gradient(#8a3a1e, #6e2c16);
+}
+html[data-theme="brick"] .scene { background-blend-mode: normal; }
+html[data-theme="brick"] h1 { color: #ffe0b8; text-shadow: 0 0 16px rgba(255, 110, 30, 0.75), 0 2px 0 #5a1d08; }
+
+/* ---------- Night Out: black tie, gold, art deco ---------- */
+[data-theme="nightout"] {
+  --bg: #0a0a0b; --bg2: #121214; --panel: #151517; --panel2: #1c1c1f;
+  --ink: #f5efe1; --muted: #a39a85; --line: #3a3426;
+  --pink: #d4af37; --pink-dk: #7a6320; --pink-lt: #e9cc6a;
+  --cyan: #d4af37; --cyan-dk: #7a6320; --cyan-lt: #f1dc95;
+  --lime: #e9cc6a; --lime-dk: #7a6320; --lime-lt: #f6e3a3;
+  --yellow: #f1dc95; --yellow-dk: #7a6320; --purple: #2e2a20;
+  --shadow-dk: #000; --on-cyan: #121007; --on-lime: #121007; --on-yellow: #121007;
+  --mono: "Didot", "Bodoni 72", Georgia, serif;
+  --display: "Didot", "Bodoni 72", Georgia, serif;
+  --scene:
+    repeating-linear-gradient(45deg, rgba(212,175,55,0.05) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(-45deg, rgba(212,175,55,0.05) 0 1px, transparent 1px 22px),
+    radial-gradient(80% 50% at 50% 0%, rgba(212,175,55,0.14), transparent 70%),
+    #0a0a0b;
+}
+html[data-theme="nightout"] h1 { font-weight: 400; letter-spacing: 2px; color: #f1dc95; text-shadow: 0 0 12px rgba(212,175,55,0.35); }
+html[data-theme="nightout"] .chip, html[data-theme="nightout"] .card, html[data-theme="nightout"] .addr, html[data-theme="nightout"] .search input { border-radius: 2px; }
+html[data-theme="nightout"] .sort-btn[aria-checked="true"] { background: var(--pink); color: #121007; }
+
+/* ---------- Under the Stars: night sky, string lights ---------- */
+[data-theme="stars"] {
+  --bg: #070b1f; --bg2: #0d1430; --panel: #111a3b; --panel2: #16224a;
+  --ink: #eef2ff; --muted: #8f9cc9; --line: #26346b;
+  --pink: #ffcf6e; --pink-dk: #8a6418; --pink-lt: #ffe2a3;
+  --cyan: #9ec5ff; --cyan-dk: #3a5ea8; --cyan-lt: #d4e5ff;
+  --lime: #ffe9a8; --lime-dk: #8a7428; --lime-lt: #fff4cf;
+  --yellow: #ffe9a8; --yellow-dk: #8a7428; --purple: #4b5fbf;
+  --shadow-dk: #03050f; --on-cyan: #0a1330; --on-lime: #2a2108; --on-yellow: #2a2108;
+  --mono: "Avenir Next", -apple-system, sans-serif;
+  --display: "Baskerville", Georgia, serif;
+  --scene:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 62%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 32%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 12%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 78% 44%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 90% 72%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 84%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 54% 88%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 36% 8%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 66%, #fff 50%, transparent 51%),
+    radial-gradient(60% 30% at 80% 0%, rgba(158,197,255,0.18), transparent 70%),
+    linear-gradient(#070b1f, #0b1433 70%, #121a3a);
+  --scene-size: 320px 320px;
+}
+html[data-theme="stars"] .scene { background-size: 320px 420px, 260px 300px, 380px 360px, 300px 260px, 420px 380px, 280px 340px, 340px 300px, 360px 420px, 300px 380px, 260px 280px, 100% 100%, 100% 100%; animation: twinkle 4s ease-in-out infinite alternate; }
+@keyframes twinkle { to { opacity: 0.8; } }
+html[data-theme="stars"] h1 { font-weight: 700; letter-spacing: 1px; color: #fff4cf; text-shadow: 0 0 14px rgba(255, 233, 168, 0.6); }
+/* string lights along the bottom of the header */
+html[data-theme="stars"] .top::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 10px;
+  background: radial-gradient(circle at 12px 5px, #ffe9a8 3px, rgba(255,233,168,0.45) 5px, transparent 8px) 0 0 / 34px 10px repeat-x;
+  filter: drop-shadow(0 0 4px #ffcf6e);
+}
+
+/* ---------- Retro Diner: cherry red, mint, checkerboard ---------- */
+[data-theme="diner"] {
+  --bg: #13171a; --bg2: #1b2124; --panel: #20282b; --panel2: #263034;
+  --ink: #fdf7ef; --muted: #a8bcb8; --line: #36474b;
+  --pink: #ff3b4f; --pink-dk: #9c1222; --pink-lt: #ff6a7a;
+  --cyan: #6ee7c8; --cyan-dk: #1f8a6f; --cyan-lt: #c2f7e9;
+  --lime: #6ee7c8; --lime-dk: #1f8a6f; --lime-lt: #c2f7e9;
+  --yellow: #ffd23f; --yellow-dk: #8f7110; --purple: #ff3b4f;
+  --shadow-dk: #080a0b; --on-cyan: #062019; --on-lime: #062019; --on-yellow: #2a2004;
+  --mono: "Futura", "Avenir Next", -apple-system, sans-serif;
+  --display: "Marker Felt", "Chalkboard SE", "Futura", sans-serif;
+  --scene:
+    linear-gradient(rgba(19,23,26,0.86), rgba(19,23,26,0.94)),
+    conic-gradient(#e9e2d6 25%, #1a1a1a 0 50%, #e9e2d6 0 75%, #1a1a1a 0) 0 0 / 48px 48px;
+}
+html[data-theme="diner"] h1 { color: #ff3b4f; text-shadow: 2px 2px 0 #fdf7ef, 0 0 16px rgba(255,59,79,0.5); font-weight: 700; letter-spacing: 1px; }
+
+/* ======================= Theme picker ======================= */
+.theme-sheet[hidden] { display: none; }
+.theme-sheet {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: flex-end;
+  background: rgba(0,0,0,0.55);
+  animation: fade 0.18s ease;
+}
+@keyframes fade { from { opacity: 0; } }
+.sheet-card {
+  width: 100%;
+  max-height: 85vh; overflow-y: auto;
+  background: var(--bg2);
+  color: var(--ink);
+  border-top: 2px solid var(--line);
+  border-radius: 22px 22px 0 0;
+  padding: 10px 16px calc(var(--safe-bottom) + 18px);
+  animation: slideUp 0.25s cubic-bezier(.2,1.2,.4,1);
+}
+@keyframes slideUp { from { transform: translateY(40%); } }
+.sheet-grip { width: 44px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 12px; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.sheet-head h2 { margin: 0; font-family: var(--display); font-size: 20px; }
+.sheet-close {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font-size: 18px; cursor: pointer;
+}
+.theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.theme-tile {
+  position: relative;
+  text-align: left;
+  padding: 0; overflow: hidden;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  min-height: 112px;
+  box-shadow: 0 4px 0 var(--shadow-dk);
+}
+.theme-tile .tile-scene { position: absolute; inset: 0; background: var(--scene, var(--bg)); opacity: 0.95; }
+.theme-tile .tile-body { position: relative; padding: 12px; display: flex; flex-direction: column; gap: 8px; height: 100%; }
+.theme-tile .tile-name { font-family: var(--display); font-size: 17px; font-weight: 800; color: var(--ink); }
+.theme-tile .tile-sw { display: flex; gap: 5px; margin-top: auto; }
+.theme-tile .tile-sw i { width: 18px; height: 18px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.25); }
+.theme-tile .tile-emo { position: absolute; right: 10px; top: 10px; font-size: 24px; }
+.theme-tile[aria-checked="true"] { border-color: var(--cyan); box-shadow: 0 0 0 3px var(--cyan), 0 4px 0 var(--shadow-dk); }
+.theme-tile[aria-checked="true"]::after {
+  content: "✓"; position: absolute; left: 10px; bottom: 10px;
+  width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--cyan); color: var(--on-cyan); font-weight: 900; font-size: 13px;
+}
+.theme-tile[aria-checked="true"] .tile-sw { margin-left: 30px; }
+
+.brand-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+
+/* Ratings/review link */
+.extras a.rev { color: var(--yellow); }
+
+html:not([data-theme="arcade"]) .tagline { letter-spacing: 0.3px; font-size: 12px; text-shadow: none; }
