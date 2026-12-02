@@ -1,0 +1,26 @@
+# Hungry, Here 🍽️
+
+A dark, arcade-themed, portrait-only iPhone web app that finds restaurants near you, or near any address you type.
+
+## Features
+- Gets your location as soon as the app opens
+- Distance choices: .25, .5, .75, 1, 1.5, 2, 3 and 5 miles
+- 20 food categories (pizza, tacos, sushi, coffee, dessert, bars and more)
+- Search around any address, city or landmark. Tap 📍 to go back to your own location.
+- Tap a restaurant's address to open it in your phone's Maps app
+- Shows call, website and opening hours when the restaurant has them listed
+- Remembers your distance, category and sort choices
+
+## Data (free, no key, no login)
+- **Overpass API (OpenStreetMap)** gives full details: cuisine, hours, phone and website. Badge: `OSM·FULL`.
+- **Photon (komoot)** is a fast backup if Overpass is busy or blocked. It returns fewer details and up to about 50 places per food type. Badge: `QUICK SCAN`.
+- Both are searched at the same time. Whichever answers first is shown, and Overpass replaces it when its results arrive.
+- If both fail, the error screen shows the error code from each server.
+
+## Put it on GitHub Pages
+1. Create a new repository, for example `hungry-here`.
+2. Upload everything in this folder to the root of the repo, including the `icons` folder and `.nojekyll`.
+3. Go to **Settings → Pages**, set Source to **Deploy from a branch**, choose `main` and `/ (root)`, then click Save.
+4. On your iPhone, open `https://<your-username>.github.io/hungry-here/` in Safari.
+5. Tap **Share → Add to Home Screen**.
+6. Open the app and tap **Allow** when it asks for your location.
