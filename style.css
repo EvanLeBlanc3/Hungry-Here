@@ -35,7 +35,7 @@ body {
   font-family: var(--sans);
   color: var(--ink);
   background:
-radial-gradient(120% 60% at 50% -10%, color-mix(in srgb, var(--purple) 35%, transparent), transparent 60%),
+    radial-gradient(120% 60% at 50% -10%, color-mix(in srgb, var(--purple) 35%, transparent), transparent 60%),
     radial-gradient(80% 40% at 100% 30%, color-mix(in srgb, var(--pink) 12%, transparent), transparent 60%),
     var(--bg);
   overscroll-behavior-y: none;

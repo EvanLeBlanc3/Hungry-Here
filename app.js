@@ -7,7 +7,7 @@
 
   // ---------- Config ----------
   // Bump this AND version.json together whenever you publish a change.
-  const APP_VERSION = "4";
+  const APP_VERSION = "6";
   const OVERPASS_ENDPOINTS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
@@ -211,7 +211,6 @@
   // old cached files and reloads straight into the new version.
   function setupUpdates() {
     const LAST = "hungryHere.lastVersion";
-    // Just updated? Say so.
     try {
       const prev = localStorage.getItem(LAST);
       if (prev && prev !== APP_VERSION) showToast(`✨ Updated to version ${APP_VERSION}`);
@@ -809,7 +808,7 @@
       if (!/^https?:\/\//i.test(url)) url = "https://" + url;
       bits.push(`<a href="${esc(url)}" target="_blank" rel="noopener">🌐 Website</a>`);
     }
-    // Ratings: no free, key-less API offers them, so link out to live reviews
+    // ⭐ Ratings: opens a live Google search for this restaurant's star ratings & reviews
     const revQ = encodeURIComponent(`${p.name} ${p.address || ""} reviews`.replace(/\s+/g, " ").trim());
     bits.push(`<a class="rev" href="https://www.google.com/search?q=${revQ}" target="_blank" rel="noopener">⭐ Ratings</a>`);
     if (p.hours) bits.push(`<span class="hours">🕒 ${esc(p.hours.replace(/;\s*/g, " · "))}</span>`);

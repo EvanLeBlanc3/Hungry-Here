@@ -3,7 +3,6 @@
    few touches. [data-theme] works on <html> and on the preview tiles.
    ====================================================================== */
 
-[data-theme]:not([data-theme="arcade"]) .scanlines,
 html[data-theme]:not([data-theme="arcade"]) .scanlines,
 html[data-theme]:not([data-theme="arcade"]) .grid-floor { display: none; }
 
@@ -25,7 +24,6 @@ html[data-theme]:not([data-theme="arcade"]) .grid-floor { display: none; }
     repeating-linear-gradient(90deg, #3b1a0e 0 4px, transparent 4px 84px),
     linear-gradient(#8a3a1e, #6e2c16);
 }
-html[data-theme="brick"] .scene { background-blend-mode: normal; }
 html[data-theme="brick"] h1 { color: #ffe0b8; text-shadow: 0 0 16px rgba(255, 110, 30, 0.75), 0 2px 0 #5a1d08; }
 
 /* ---------- Under the Stars: night sky, string lights ---------- */
@@ -52,7 +50,6 @@ html[data-theme="brick"] h1 { color: #ffe0b8; text-shadow: 0 0 16px rgba(255, 11
     radial-gradient(1px 1px at 70% 66%, #fff 50%, transparent 51%),
     radial-gradient(60% 30% at 80% 0%, rgba(158,197,255,0.18), transparent 70%),
     linear-gradient(#070b1f, #0b1433 70%, #121a3a);
-  --scene-size: 320px 320px;
 }
 html[data-theme="stars"] .scene { background-size: 320px 420px, 260px 300px, 380px 360px, 300px 260px, 420px 380px, 280px 340px, 340px 300px, 360px 420px, 300px 380px, 260px 280px, 100% 100%, 100% 100%; animation: twinkle 4s ease-in-out infinite alternate; }
 @keyframes twinkle { to { opacity: 0.8; } }
@@ -139,7 +136,7 @@ html[data-theme="diner"] h1 { color: #ff3b4f; text-shadow: 2px 2px 0 #fdf7ef, 0 
 
 .brand-actions { display: flex; gap: 6px; flex: 0 0 auto; }
 
-/* Ratings/review link */
+/* Ratings link */
 .extras a.rev { color: var(--yellow); }
 
 html:not([data-theme="arcade"]) .tagline { letter-spacing: 0.3px; font-size: 12px; text-shadow: none; }
