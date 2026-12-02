@@ -11,11 +11,11 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Hungry, Here" />
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=6" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=7" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="style.css?v=6" />
-  <link rel="stylesheet" href="themes.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="themes.css?v=7" />
   <script>try{var t=JSON.parse(localStorage.getItem("hungryHere.settings.v1")||"{}").theme;if(["arcade","brick","stars","diner"].indexOf(t)<0)t="arcade";document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="arcade";}</script>
 </head>
 <body>
@@ -54,13 +54,13 @@
   </header>
 
   <main>
-    <section class="menu-section" aria-labelledby="distLabel">
-      <h2 id="distLabel" class="section-title"><span id="rangeTitle">Range</span></h2>
+    <section class="menu-section" id="rangeSec" aria-labelledby="distLabel">
+      <h2 id="distLabel" class="section-title"><button type="button" class="sec-toggle" data-sec="range" aria-expanded="true" aria-controls="distanceChips"><span id="rangeTitle">Range</span><span class="sec-val" id="rangeVal"></span><span class="chev" aria-hidden="true">▾</span></button></h2>
       <div id="distanceChips" class="chips" role="radiogroup" aria-labelledby="distLabel"></div>
     </section>
 
-    <section class="menu-section" aria-labelledby="catLabel">
-      <h2 id="catLabel" class="section-title"><span id="foodTitle">Select Food Class</span></h2>
+    <section class="menu-section" id="foodSec" aria-labelledby="catLabel">
+      <h2 id="catLabel" class="section-title"><button type="button" class="sec-toggle" data-sec="food" aria-expanded="true" aria-controls="categoryChips"><span id="foodTitle">Select Food Class</span><span class="sec-val" id="foodVal"></span><span class="chev" aria-hidden="true">▾</span></button></h2>
       <div id="categoryChips" class="chips" role="radiogroup" aria-labelledby="catLabel"></div>
     </section>
 
@@ -104,6 +104,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

@@ -10,6 +10,7 @@ A dark, arcade-themed, portrait-only iPhone web app that finds restaurants near 
 - Tap a restaurant's address to open it in your phone's Maps app
 - Shows call, website and opening hours when the restaurant has them listed
 - Only the restaurant list scrolls. The header and controls stay in place.
+- Tap RANGE or SELECT FOOD CLASS to collapse that row and give the list more room. Collapsed rows show your current pick.
 - Remembers your distance, category, sort and theme choices
 
 ## Themes (🎨 button)
@@ -35,7 +36,7 @@ Each card has a ⭐ Ratings link that opens a Google search showing that restaur
 ## Publishing an update (auto-update)
 Each time the app opens or comes back on screen, it checks `version.json` on GitHub.
 When you publish changes:
-1. Change `APP_VERSION` near the top of `app.js`, for example from "6" to "7".
+1. Change `APP_VERSION` near the top of `app.js`, for example from "7" to "8".
 2. Put the same number in `version.json`.
-3. In `index.html`, change the `?v=6` on the file links to the new number.
-Phones that open the app will clear the old cached files, reload, and show "Updated to version 7".
+3. In `index.html`, change the `?v=7` on the file links to the new number.
+Phones that open the app will clear the old cached files, reload, and show "Updated to version 8".

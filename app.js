@@ -7,7 +7,7 @@
 
   // ---------- Config ----------
   // Bump this AND version.json together whenever you publish a change.
-  const APP_VERSION = "6";
+  const APP_VERSION = "7";
   const OVERPASS_ENDPOINTS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
@@ -94,6 +94,7 @@
     loading: false,
     source: null,
     theme: saved.theme || "arcade",
+    collapsed: { range: !!(saved.collapsed && saved.collapsed.range), food: !!(saved.collapsed && saved.collapsed.food) },
     diag: null,
   };
   let fetchController = null;
@@ -199,6 +200,7 @@
   buildCategoryChips();
   buildThemeGrid();
   applyTheme(state.theme);
+  setupCollapsibles();
   syncSortButtons();
   wireEvents();
   locateMe(); // capture location immediately on open
@@ -276,6 +278,31 @@
     showToast._t = setTimeout(() => { t.hidden = true; }, 3200);
   }
 
+  // ---------- Collapsible Range / Food Class ----------
+  function setupCollapsibles() {
+    document.querySelectorAll(".sec-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sec = btn.dataset.sec;
+        state.collapsed[sec] = !state.collapsed[sec];
+        syncCollapsibles();
+        saveSettings();
+      });
+    });
+    syncCollapsibles();
+  }
+  function syncCollapsibles() {
+    [["range", "rangeSec"], ["food", "foodSec"]].forEach(([sec, id]) => {
+      const el = document.getElementById(id);
+      el.classList.toggle("collapsed", state.collapsed[sec]);
+      el.querySelector(".sec-toggle").setAttribute("aria-expanded", String(!state.collapsed[sec]));
+    });
+    const cat = CATEGORIES.find((c) => c.id === state.category) || CATEGORIES[0];
+    document.getElementById("rangeVal").textContent = `${formatMiles(state.radius)} mi`;
+    document.getElementById("foodVal").textContent = `${cat.emoji} ${cat.label}`;
+    if (!state.collapsed.range) scrollChipIntoView(els.distChips);
+    if (!state.collapsed.food) scrollChipIntoView(els.catChips);
+  }
+
   // ---------- UI builders ----------
   function buildDistanceChips() {
     els.distChips.innerHTML = "";
@@ -330,6 +357,7 @@
       const chip = e.target.closest(".chip");
       if (!chip) return;
       state.radius = Number(chip.dataset.value);
+      syncCollapsibles();
       els.distChips.querySelectorAll(".chip").forEach((c) =>
         c.setAttribute("aria-checked", String(c === chip)));
       saveSettings();
@@ -346,6 +374,7 @@
       const chip = e.target.closest(".chip");
       if (!chip) return;
       state.category = chip.dataset.value;
+      syncCollapsibles();
       els.catChips.querySelectorAll(".chip").forEach((c) =>
         c.setAttribute("aria-checked", String(c === chip)));
       saveSettings();
@@ -858,6 +887,7 @@
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
         radius: state.radius, category: state.category, sort: state.sort, theme: state.theme,
+        collapsed: state.collapsed,
       }));
     } catch (_) {}
   }

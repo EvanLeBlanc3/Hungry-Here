@@ -459,3 +459,35 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; pad
 
 /* Theme scenery layer (fixed behind everything) */
 .scene { pointer-events: none; position: fixed; inset: 0; z-index: -2; background: var(--scene, none); }
+
+/* ---------- Collapsible Range / Food sections ---------- */
+.sec-toggle {
+  all: unset;
+  display: flex; align-items: center; gap: 10px;
+  flex: 1; min-width: 0; min-height: 30px;
+  cursor: pointer;
+  font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit;
+}
+.section-title { gap: 8px; }
+.section-title::after { display: none; }
+.sec-toggle::after {
+  content: ""; order: 2; flex: 1; height: 2px;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+.sec-val {
+  order: 3; display: none;
+  font-size: 12px; letter-spacing: 0.5px; text-transform: none;
+  color: var(--ink); text-shadow: none; white-space: nowrap;
+  max-width: 45vw; overflow: hidden; text-overflow: ellipsis;
+  padding: 3px 8px; border-radius: 6px;
+  background: var(--panel); border: 1px solid var(--line);
+}
+.chev { order: 4; font-size: 14px; color: var(--pink); transition: transform 0.2s ease; }
+.menu-section.collapsed .chev { transform: rotate(-90deg); }
+.menu-section.collapsed .sec-val { display: inline-block; }
+.menu-section.collapsed .chips { display: none; }
+.menu-section.collapsed { padding: 4px 0 0; }
+.menu-section.collapsed .section-title { margin-bottom: 4px; }
+.menu-section .chips { animation: drop 0.18s ease; }
+@keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
+.sec-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
